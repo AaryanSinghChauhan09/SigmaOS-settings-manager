@@ -1,0 +1,9 @@
+[component]
+name = "settings-manager"
+description = "System-wide settings management"
+version = "0.1.0"
+license = "GPL-3.0-or-later"
+category = "system"
+provides = ["settings-registry", "schema-validation", "group-management"]
+depends = []
+entrypoint = "sigmaos-settings-manager"

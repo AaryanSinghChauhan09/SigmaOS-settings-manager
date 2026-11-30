@@ -1,0 +1,34 @@
+# SigmaOS-settings-manager
+
+System-wide settings management for SigmaOS.
+
+## Features
+
+- **Settings**: Key-value pairs with group organization
+- **Schema Validation**: Type checking, min/max ranges, allowed values
+- **Value Types**: String, int, float, bool, array
+- **Read-Only**: Lock settings to prevent modification
+- **Defaults**: Reset to schema-defined defaults
+- **Groups**: Organize settings by category (network, desktop, system, etc.)
+- **JSON Persistence**: `$XDG_STATE_HOME/sigmaos/settings-manager.json`
+
+## CLI
+
+```
+sigmaos-settings-manager register <key> <group> <type> <value>
+sigmaos-settings-manager remove <key>
+sigmaos-settings-manager list
+sigmaos-settings-manager get <key>
+sigmaos-settings-manager set <key> <value>
+sigmaos-settings-manager reset <key>
+sigmaos-settings-manager group <group>
+sigmaos-settings-manager groups
+sigmaos-settings-manager readonly <key> [true|false]
+sigmaos-settings-manager path
+```
+
+## See Also
+
+- [SigmaOS-config-system](https://github.com/AaryanSinghChauhan09/SigmaOS-config-system)
+- [SigmaOS-desktop-manager](https://github.com/AaryanSinghChauhan09/SigmaOS-desktop-manager)
+- [SigmaOS-system-logger](https://github.com/AaryanSinghChauhan09/SigmaOS-system-logger)
