@@ -71,7 +71,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
         "list" => {
             for s in mgr.list() {
-                println!("{} {} = {:?} [{}]", s.key, s.group, s.value, if s.read_only { "readonly" } else { "rw" });
+                println!(
+                    "{} {} = {:?} [{}]",
+                    s.key,
+                    s.group,
+                    s.value,
+                    if s.read_only { "readonly" } else { "rw" }
+                );
             }
         }
         "get" => {

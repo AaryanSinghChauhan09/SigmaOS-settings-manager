@@ -74,7 +74,12 @@ pub struct Setting {
 
 impl Setting {
     /// Creates a new setting with schema.
-    pub fn new(key: String, group: String, value: SettingValue, schema: SettingSchema) -> Result<Self, SettingsError> {
+    pub fn new(
+        key: String,
+        group: String,
+        value: SettingValue,
+        schema: SettingSchema,
+    ) -> Result<Self, SettingsError> {
         if key.is_empty() || group.is_empty() {
             return Err(SettingsError::InvalidValue("key and group required".into()));
         }
@@ -98,36 +103,54 @@ impl Setting {
             SettingValue::Array(_) => "array",
         };
         if typ != self.schema.value_type {
-            return Err(SettingsError::ValidationFailed(format!("type mismatch: expected {}, got {}", self.schema.value_type, typ)));
+            return Err(SettingsError::ValidationFailed(format!(
+                "type mismatch: expected {}, got {}",
+                self.schema.value_type, typ
+            )));
         }
         if let Some(allowed) = &self.schema.allowed_values {
             if let SettingValue::String(s) = &self.value {
                 if !allowed.contains(s) {
-                    return Err(SettingsError::ValidationFailed(format!("value '{}' not in allowed values", s)));
+                    return Err(SettingsError::ValidationFailed(format!(
+                        "value '{}' not in allowed values",
+                        s
+                    )));
                 }
             }
         }
         if let Some(min) = self.schema.min {
             if let SettingValue::Int(n) = self.value {
                 if (n as f64) < min {
-                    return Err(SettingsError::ValidationFailed(format!("value {} below minimum {}", n, min)));
+                    return Err(SettingsError::ValidationFailed(format!(
+                        "value {} below minimum {}",
+                        n, min
+                    )));
                 }
             }
             if let SettingValue::Float(n) = self.value {
                 if n < min {
-                    return Err(SettingsError::ValidationFailed(format!("value {} below minimum {}", n, min)));
+                    return Err(SettingsError::ValidationFailed(format!(
+                        "value {} below minimum {}",
+                        n, min
+                    )));
                 }
             }
         }
         if let Some(max) = self.schema.max {
             if let SettingValue::Int(n) = self.value {
                 if (n as f64) > max {
-                    return Err(SettingsError::ValidationFailed(format!("value {} above maximum {}", n, max)));
+                    return Err(SettingsError::ValidationFailed(format!(
+                        "value {} above maximum {}",
+                        n, max
+                    )));
                 }
             }
             if let SettingValue::Float(n) = self.value {
                 if n > max {
-                    return Err(SettingsError::ValidationFailed(format!("value {} above maximum {}", n, max)));
+                    return Err(SettingsError::ValidationFailed(format!(
+                        "value {} above maximum {}",
+                        n, max
+                    )));
                 }
             }
         }
@@ -136,7 +159,7 @@ impl Setting {
 
     /// Sets a new value with validation.
     pub fn set_value(&mut self, value: SettingValue) -> Result<(), SettingsError> {
-        let old = self.value.clone();
+        let _old = self.value.clone();
         self.value = value;
         self.validate()?;
         self.modified_at = Utc::now();
@@ -187,7 +210,11 @@ impl SettingsManager {
             }
         }
 
-        Ok(Self { settings, groups, state_path })
+        Ok(Self {
+            settings,
+            groups,
+            state_path,
+        })
     }
 
     /// Persists state to disk.
@@ -234,9 +261,14 @@ impl SettingsManager {
 
     /// Sets a value for a key.
     pub fn set(&mut self, key: &str, value: SettingValue) -> Result<(), SettingsError> {
-        let setting = self.settings.get_mut(key).ok_or_else(|| SettingsError::KeyNotFound(key.to_string()))?;
+        let setting = self
+            .settings
+            .get_mut(key)
+            .ok_or_else(|| SettingsError::KeyNotFound(key.to_string()))?;
         if setting.read_only {
-            return Err(SettingsError::ValidationFailed("setting is read-only".into()));
+            return Err(SettingsError::ValidationFailed(
+                "setting is read-only".into(),
+            ));
         }
         setting.set_value(value)?;
         Ok(())
@@ -244,9 +276,14 @@ impl SettingsManager {
 
     /// Resets a setting to default.
     pub fn reset(&mut self, key: &str) -> Result<(), SettingsError> {
-        let setting = self.settings.get_mut(key).ok_or_else(|| SettingsError::KeyNotFound(key.to_string()))?;
+        let setting = self
+            .settings
+            .get_mut(key)
+            .ok_or_else(|| SettingsError::KeyNotFound(key.to_string()))?;
         if setting.read_only {
-            return Err(SettingsError::ValidationFailed("setting is read-only".into()));
+            return Err(SettingsError::ValidationFailed(
+                "setting is read-only".into(),
+            ));
         }
         setting.reset_to_default()?;
         Ok(())
@@ -259,7 +296,10 @@ impl SettingsManager {
 
     /// Lists settings by group.
     pub fn by_group(&self, group: &str) -> Vec<&Setting> {
-        self.settings.values().filter(|s| s.group == group).collect()
+        self.settings
+            .values()
+            .filter(|s| s.group == group)
+            .collect()
     }
 
     /// Lists groups.
@@ -269,7 +309,10 @@ impl SettingsManager {
 
     /// Sets read-only flag.
     pub fn set_read_only(&mut self, key: &str, read_only: bool) -> Result<(), SettingsError> {
-        let setting = self.settings.get_mut(key).ok_or_else(|| SettingsError::KeyNotFound(key.to_string()))?;
+        let setting = self
+            .settings
+            .get_mut(key)
+            .ok_or_else(|| SettingsError::KeyNotFound(key.to_string()))?;
         setting.read_only = read_only;
         Ok(())
     }
@@ -293,7 +336,13 @@ mod tests {
     }
 
     fn setting(key: &str, group: &str, value: SettingValue) -> Setting {
-        Setting::new(key.to_string(), group.to_string(), value, schema_int(0.0, 100.0)).unwrap()
+        Setting::new(
+            key.to_string(),
+            group.to_string(),
+            value,
+            schema_int(0.0, 100.0),
+        )
+        .unwrap()
     }
 
     #[test]
@@ -309,7 +358,7 @@ mod tests {
         let s = setting("test", "test", SettingValue::Int(50));
         assert!(s.validate().is_ok());
 
-        let mut s2 = setting("test", "test", SettingValue::Int(150));
+        let s2 = setting("test", "test", SettingValue::Int(150));
         assert!(s2.validate().is_err());
     }
 
@@ -320,10 +369,22 @@ mod tests {
         schema.allowed_values = Some(vec!["a".to_string(), "b".to_string()]);
         schema.default = Some(SettingValue::String("a".to_string()));
 
-        let s = Setting::new("test".to_string(), "test".to_string(), SettingValue::String("a".to_string()), schema.clone()).unwrap();
+        let s = Setting::new(
+            "test".to_string(),
+            "test".to_string(),
+            SettingValue::String("a".to_string()),
+            schema.clone(),
+        )
+        .unwrap();
         assert!(s.validate().is_ok());
 
-        let s2 = Setting::new("test".to_string(), "test".to_string(), SettingValue::String("c".to_string()), schema).unwrap();
+        let s2 = Setting::new(
+            "test".to_string(),
+            "test".to_string(),
+            SettingValue::String("c".to_string()),
+            schema,
+        )
+        .unwrap();
         assert!(s2.validate().is_err());
     }
 
@@ -332,7 +393,8 @@ mod tests {
         let temp_dir = tempdir().unwrap();
         let path = temp_dir.path().join("settings.json");
         let mut mgr = SettingsManager::new(path).unwrap();
-        mgr.register(setting("test.key", "test", SettingValue::Int(10))).unwrap();
+        mgr.register(setting("test.key", "test", SettingValue::Int(10)))
+            .unwrap();
 
         assert!(mgr.get("test.key").is_some());
         assert_eq!(mgr.list().len(), 1);
@@ -343,7 +405,8 @@ mod tests {
         let temp_dir = tempdir().unwrap();
         let path = temp_dir.path().join("settings.json");
         let mut mgr = SettingsManager::new(path).unwrap();
-        mgr.register(setting("test.key", "test", SettingValue::Int(10))).unwrap();
+        mgr.register(setting("test.key", "test", SettingValue::Int(10)))
+            .unwrap();
 
         mgr.set("test.key", SettingValue::Int(20)).unwrap();
         assert_eq!(mgr.get("test.key").unwrap().value, SettingValue::Int(20));
@@ -354,7 +417,8 @@ mod tests {
         let temp_dir = tempdir().unwrap();
         let path = temp_dir.path().join("settings.json");
         let mut mgr = SettingsManager::new(path).unwrap();
-        mgr.register(setting("test.key", "test", SettingValue::Int(10))).unwrap();
+        mgr.register(setting("test.key", "test", SettingValue::Int(10)))
+            .unwrap();
         mgr.set_read_only("test.key", true).unwrap();
 
         assert!(mgr.set("test.key", SettingValue::Int(20)).is_err());
@@ -365,8 +429,10 @@ mod tests {
         let temp_dir = tempdir().unwrap();
         let path = temp_dir.path().join("settings.json");
         let mut mgr = SettingsManager::new(path).unwrap();
-        mgr.register(setting("test.key1", "network", SettingValue::Int(10))).unwrap();
-        mgr.register(setting("test.key2", "desktop", SettingValue::Int(20))).unwrap();
+        mgr.register(setting("test.key1", "network", SettingValue::Int(10)))
+            .unwrap();
+        mgr.register(setting("test.key2", "desktop", SettingValue::Int(20)))
+            .unwrap();
 
         assert_eq!(mgr.by_group("network").len(), 1);
         assert_eq!(mgr.by_group("desktop").len(), 1);
@@ -377,7 +443,8 @@ mod tests {
         let temp_dir = tempdir().unwrap();
         let path = temp_dir.path().join("settings.json");
         let mut mgr = SettingsManager::new(path).unwrap();
-        mgr.register(setting("test.key", "test", SettingValue::Int(50))).unwrap();
+        mgr.register(setting("test.key", "test", SettingValue::Int(50)))
+            .unwrap();
 
         mgr.set("test.key", SettingValue::Int(80)).unwrap();
         mgr.reset("test.key").unwrap();
@@ -389,7 +456,8 @@ mod tests {
         let temp_dir = tempdir().unwrap();
         let path = temp_dir.path().join("settings.json");
         let mut mgr = SettingsManager::new(path.clone()).unwrap();
-        mgr.register(setting("test.key", "test", SettingValue::Int(10))).unwrap();
+        mgr.register(setting("test.key", "test", SettingValue::Int(10)))
+            .unwrap();
         mgr.save().unwrap();
 
         let loaded = SettingsManager::new(path).unwrap();
