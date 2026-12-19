@@ -1,6 +1,6 @@
 ---
 name: sigmaos-settings-manager-maintenance
-description: Maintain SigmaOS-settings-manager (system): System-wide settings management
+description: "Maintain SigmaOS-settings-manager (system): System-wide settings management"
 ---
 
 # SigmaOS-settings-manager Maintenance & Parity Skill
