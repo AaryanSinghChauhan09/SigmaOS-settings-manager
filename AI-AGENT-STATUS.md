@@ -8,7 +8,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-settings-manager
 - **Description:** System-wide settings management
-- **Implementation:** Rust crate — 2 source file(s), ~613 LOC
+- **Implementation:** Rust — 2 source file(s), ~613 LOC + 1 shell script(s), ~76 LOC
 - **Language:** rust · **Maturity:** unknown
 - **Tests:** no `tests/` dir · **CI workflows:** 1
 - **Last commit:** docs: fix broken See-Also links to nonexistent repos (2026-12-21)
