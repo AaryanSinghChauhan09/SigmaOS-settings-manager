@@ -6,7 +6,7 @@ System-wide settings management
 
 SigmaOS-settings-manager is a SigmaOS component. **Category:** system
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-settings-manager`
 
 **Depends on:** (none)
 
