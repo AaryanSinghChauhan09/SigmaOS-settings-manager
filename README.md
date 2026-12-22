@@ -29,6 +29,6 @@ sigmaos-settings-manager path
 
 ## See Also
 
-- [SigmaOS-config-system](https://github.com/AaryanSinghChauhan09/SigmaOS-config-system)
-- [SigmaOS-desktop-manager](https://github.com/AaryanSinghChauhan09/SigmaOS-desktop)
-- [SigmaOS-system-logger](https://github.com/AaryanSinghChauhan09/SigmaOS-system-logger)
+- [SigmaOS-config-system](https://github.com/AaryanSinghChauhan09/SigmaOS-config-system) — SigmaOS declarative configuration system
+- [SigmaOS-desktop](https://github.com/AaryanSinghChauhan09/SigmaOS-desktop) — Desktop environment component for SigmaOS — currently a minimal scaffold; see STATUS.md for maturity
+- [SigmaOS-system-logger](https://github.com/AaryanSinghChauhan09/SigmaOS-system-logger) — System logger for SigmaOS
