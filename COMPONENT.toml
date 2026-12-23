@@ -5,12 +5,10 @@ version = "0.1.0"
 language = "rust"
 license = "GPL-3.0-or-later"
 category = "system"
-provides = ["settings-registry", "schema-validation", "group-management"]
-depends = []
 entrypoint = "sigmaos-settings-manager"
 
 [contract]
-provides = ["sigmaos-settings-manager"]
+provides = ["sigmaos-settings-manager", "settings-registry", "schema-validation", "group-management"]
 depends_on = []
 
 [maturity]
