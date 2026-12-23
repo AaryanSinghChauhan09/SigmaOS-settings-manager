@@ -27,6 +27,13 @@ sigmaos-settings-manager readonly <key> [true|false]
 sigmaos-settings-manager path
 ```
 
+## Build & Test
+
+```sh
+cargo build
+cargo test
+```
+
 ## See Also
 
 - [SigmaOS-config-system](https://github.com/AaryanSinghChauhan09/SigmaOS-config-system) — SigmaOS declarative configuration system
