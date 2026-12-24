@@ -11,7 +11,7 @@ Apply this skill when aligning `SigmaOS-settings-manager` (`CLI Utilities, Coreu
 
 - **Debian Benchmark:** Debian `coreutils` / `util-linux` / `debianutils` POSIX/SUSv4 flag, exit-code, and manpage discipline
 - **Linux Mint Benchmark:** Linux Mint clear human-readable diagnostics, `--help`/`--json` consistency, and safe defaults
-- **Contract:** `provides`: `sigmaos-settings-manager` · `depends_on`: none
+- **Contract:** `provides`: `sigmaos-settings-manager`, `settings-registry`, `schema-validation`, `group-management` · `depends_on`: none
 
 ## 2. Packaging, FHS & Identity Rules
 
